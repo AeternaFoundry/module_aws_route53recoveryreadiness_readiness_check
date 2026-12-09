@@ -5,5 +5,12 @@ resource "aws_route53recoveryreadiness_readiness_check" "route53recoveryreadines
   resource_set_name    = each.value.resource_set_name
   tags                 = each.value.tags
   tags_all             = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 
